@@ -17,6 +17,8 @@ import os
 
 
 def solve(data):
+    # tok[-1] is the last digit byte; membership in b"02468" is the
+    # parity test, and odd tokens never reach int().
     return sum(int(tok) ** 2 for tok in data.split() if tok[-1] in b"02468")
 
 
